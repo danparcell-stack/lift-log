@@ -1,0 +1,6 @@
+Lathe
+Build: 2026-12-09 (26) - easier start tab, backup reminder, split routines (full, upper, lower, push, pull, legs), next-weight tips, photo scan (off until set up), progress graph, gym location, gear places, friend cards, profile
+Shown at the bottom of the Profile tab in the app.
+
+Open index.html in a browser. Edit index.html to make changes.
+Upload privacy-policy.html too (the App Store needs its web address).
