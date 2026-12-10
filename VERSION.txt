@@ -1,6 +1,6 @@
 Lathe
-Build: 2026-12-09 (27) - swipe intro, easier start tab, backup reminder, split routines (full, upper, lower, push, pull, legs), next-weight tips, photo scan (off until set up), progress graph, gym location, gear places, friend cards, profile
-Shown at the bottom of the Profile tab in the app.
+Build: 2026-12-09 (29) - gear Settings screen, Profile sections fold up once filled or skipped, quieter first-run Start tab, bigger tap targets, exercise tip text no longer cut off, calmer Start tab, stronger set-tap haptic, typing fix on profile fields, swipe intro, easier start tab, backup reminder, split routines (full, upper, lower, push, pull, legs), next-weight tips, photo scan (off until set up), progress graph, gym location, gear places, friend cards, profile
+Shown at the bottom of Settings (the gear on the Profile tab) in the app.
 
 Open index.html in a browser. Edit index.html to make changes.
 Upload privacy-policy.html too (the App Store needs its web address).

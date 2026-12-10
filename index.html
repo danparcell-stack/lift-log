@@ -120,6 +120,20 @@ select.in{text-align:left;padding:11px 10px}
 .tbl .th{font-weight:700}
 .tbl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mhead{color:var(--mut);font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin:20px 0 10px}
+.dd{padding:0;overflow:hidden}.dd+.dd{margin-top:10px}
+.dd-h{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:12px 14px;text-align:left}
+.dd-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dd-t{font-family:var(--font-h);text-transform:var(--tt);font-size:18px;font-weight:700}
+.dd-s{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-pill{flex:none;font-family:var(--font-h);text-transform:var(--tt);font-size:12px;letter-spacing:.06em;font-weight:700;background:var(--acc-bg);color:var(--fg);border:1px solid var(--acc);border-radius:8px;padding:5px 9px}
+.ibtn.big44{width:44px;height:44px}
+.btn.sm{min-height:44px}.chip{min-height:44px;display:inline-flex;align-items:center}.seg button{min-height:44px}
+.kpi .tbtn{padding:13px 14px!important;margin:-13px -10px -13px 0}.sub .tbtn,.insn .tbtn{padding:13px 4px!important;margin:-13px 0}.qsum .tbtn{min-height:44px}.set-row .in{min-height:44px}.chip{min-width:44px;justify-content:center}
+.chips{align-items:center}
+.dd-h::after{content:'';flex:none;width:9px;height:9px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);margin:-4px 4px 0 4px}
+.dd.open .dd-h::after{transform:rotate(-135deg);margin:4px 4px 0 4px}
+.dd-b{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.tipbar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-size:14px}.tipbar span{flex:1}
 /* layers */
 .layer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
 .layer.sheet{background:rgba(0,0,0,.55);justify-content:flex-end;padding-top:0}
@@ -146,7 +160,7 @@ select.in{text-align:left;padding:11px 10px}
 .meta svg{width:20px;height:20px}
 .exh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 8px}
 .exh .nm{color:var(--acc);font-weight:700;font-size:19px;text-align:left}
-.xnote{background:var(--note-bg);color:var(--note-fg);border-radius:8px;margin:6px -16px 8px;padding:10px 16px;width:calc(100% + 32px);border:0;font-weight:500}
+.xnote{background:var(--note-bg);color:var(--note-fg);border-radius:8px;margin:6px -16px 8px;padding:10px 16px;width:calc(100% + 32px);border:0;font-weight:500;resize:none;overflow:hidden;display:block}
 .sethead,.set{display:grid;grid-template-columns:38px 1fr 76px 76px 44px;gap:8px;align-items:center}
 .sethead{color:var(--fg);font-weight:600;text-align:center;margin:8px 0}
 .set{margin:0;padding:6px 16px;background:var(--bg);touch-action:pan-y;position:relative}
@@ -310,7 +324,8 @@ var IC={
  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  clockS:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01" stroke-width="2.6"/>'
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01" stroke-width="2.6"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
 };
 function ic(n,sw){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';}
 
@@ -393,7 +408,7 @@ function metricVal(t,m,sets){
 }
 
 /* ---------- ui state ---------- */
-var ui={tab:'workout',wkOpen:false,wkMode:'active',draft:null,stack:[],hq:'',eq:'',emus:'All',statRange:91,gMetric:'lift',gEx:'',tabChanged:false};
+var ui={tab:'workout',wkOpen:false,wkMode:'active',draft:null,stack:[],hq:'',eq:'',emus:'All',statRange:91,gMetric:'lift',gEx:'',tabChanged:false,acc:{}};
 var A={};
 var cur=function(){return ui.wkMode==='edit'?ui.draft:S.active;};
 var top=function(){return ui.stack[ui.stack.length-1];};
@@ -424,21 +439,20 @@ function tabWorkout(){
   var un=S.templates.filter(function(t){return !t.folderId;});
   var h='<div class="h1">Start Workout</div>';
   if(S.active)h+='<div class="warnbox">You have a workout in progress. Tap Resume above to keep going.</div>';
-  if(!S.settings.tipTheme)h+='<div class="card" style="margin-bottom:16px"><b style="font-size:17px">Pick your look</b><div class="sub" style="margin:4px 0 12px">Four themes: Iron, Hazard, Varsity, and Night. To change it any time, open Profile and tap Theme.</div><div class="row"><button class="btn acc sm grow" data-act="tipgo">Choose a theme</button><button class="btn sm" data-act="tipx">Not now</button></div></div>';
   h+=backupNudge();
-  h+=punchCard();
+  if(S.workouts.length)h+=punchCard();
   h+=quickCard();
-  h+='<button class="btn wide" data-act="startempty" style="margin-top:14px;flex-direction:column;gap:2px">Start an empty workout<span style="font-size:13px;font-weight:600;opacity:.75;text-transform:none">Add exercises as you go.</span></button>';
-  h+=fitCard();
-  h+='<div class="row between" style="margin-top:26px"><div class="h2">Templates</div><div class="row"><button class="btn ghost sm" data-act="tplnew" data-f="">'+ic('plus',2.6).replace('<svg','<svg style="width:16px;height:16px"')+' Template</button><button class="ibtn ghost" style="height:36px;width:40px" data-act="foldernew" aria-label="New folder">'+ic('folder')+'</button></div></div>';
+  h+='<button class="btn wide" data-act="startempty" style="margin-top:12px">Start an empty workout</button>';
+  if(S.workouts.length||S.templates.length)h+='<div style="margin-top:12px"></div>'+fitCard();
+  h+='<div class="row between" style="margin-top:26px"><div class="h2">Templates</div><div class="row"><button class="btn ghost sm" data-act="tplnew" data-f="">'+ic('plus',2.6).replace('<svg','<svg style="width:16px;height:16px"')+' Template</button><button class="ibtn ghost" style="height:44px;width:44px" data-act="foldernew" aria-label="New folder">'+ic('folder')+'</button></div></div>';
   S.folders.forEach(function(f){h+=folderBlock(f.name,f.id,S.templates.filter(function(t){return t.folderId===f.id;}));});
-  if(un.length||!S.folders.length)h+=folderBlock(S.folders.length?'No folder':'My Templates','',un);
-  if(!S.templates.length)h+='<div class="empty">No templates yet. Make one, or just start an empty workout and save it as a template later from History.</div>';
+  if(un.length||S.folders.length)h+=folderBlock(S.folders.length?'No folder':'My Templates','',un);
+  if(!S.templates.length)h+='<div class="sub" style="margin:6px 2px 0">None yet. Save one from History after a workout.</div>';
   return h;
 }
 function tabHistory(){
   var prs=computePRs();
-  var h='<div class="row between"><div class="h1" style="margin-bottom:6px">History</div><button class="tbtn" data-act="calopen">Calendar</button></div>';
+  var h='<div class="row between"><div class="h1" style="margin-bottom:6px">History</div><button class="tbtn" style="min-height:44px" data-act="calopen">Calendar</button></div>';
   h+='<input id="hq" class="in wide" placeholder="Search workouts or exercises" value="'+esc(ui.hq)+'" style="margin-bottom:6px"><div id="hlist">'+historyList(prs)+'</div>';
   return h;
 }
@@ -531,23 +545,28 @@ function graphBlock(R,cut){
 }
 A.gmetric=function(d){ui.gMetric=d.m;render();};
 A.gex=function(d){ui.gEx=d.id;render();};
-function tabProfile(){
-  var st=S.settings,tot=S.workouts.length,vol=S.workouts.reduce(function(a,w){return a+wkVol(w);},0);
-  var h='<div class="h1">Profile</div>'+profileCard()+'<div class="kpis" style="margin-top:14px"><div class="kpi"><b>'+tot+'</b><span>Workouts logged</span></div><div class="kpi"><b>'+nz(vol)+'</b><span>Lifetime volume ('+U()+') <button class="tbtn" style="padding:0 4px" data-act="info" data-k="volume" aria-label="What is volume?">'+ic('info')+'</button></span></div></div>';
-  var days=st.lastBackup?Math.floor((Date.now()-st.lastBackup)/864e5):null;
-  if(tot&&(days==null||days>14))h+='<div class="warnbox" style="margin-top:14px">'+(days==null?'You have never saved a backup.':'Your last backup was '+days+' days ago.')+' Your data lives only on this phone. Export a backup below.</div>';
-  h+='<div class="mhead">Settings</div><div class="card">'+
-   '<div style="padding-bottom:12px;border-bottom:1px solid var(--line)"><div style="margin-bottom:6px">Theme</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[['iron','Iron','#0c0c0d','#e63a2e'],['hazard','Hazard','#0e0e0c','#f5c518'],['varsity','Varsity','#0a1730','#f2b705'],['night','Night','#000','#0095f6']].map(function(t){return '<button class="chip '+((S.settings.theme||'iron')===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'"><i class="sw" style="background:linear-gradient(135deg,'+t[2]+' 50%,'+t[3]+' 50%)"></i>'+t[1]+'</button>';}).join('')+'</div><div class="sub" style="margin-top:6px">Tap a look to switch. It saves on its own, and you can change it any time.</div></div>'+
-   '<div class="set-row"><span>Units</span><div class="seg" style="width:140px"><button class="'+(U()==='lb'?'on':'')+'" data-act="unit" data-u="lb">lb</button><button class="'+(U()==='kg'?'on':'')+'" data-act="unit" data-u="kg">kg</button></div></div>'+
+function bodyBody(){return (secState('body')==='todo'?'<div class="sub" style="margin:0 0 6px">Log what you care about. Weight alone is enough.</div>':'')+PARTS.map(function(p){var l=lastMeasure(p);return '<button class="exrow" style="padding:11px 0" data-act="measure" data-p="'+p+'"><span class="grow">'+p+'</span><span class="sub">'+(l?nz(l.value)+' · '+dstr(l.date,{month:'short',day:'numeric'}):'Add')+'</span></button>';}).join('');}
+function shareBlock(){var st=S.settings;return '<div class="set-row" style="padding-top:0"><span>Name on share pictures</span><div class="seg" style="width:130px"><button class="'+(st.shareName!==false?'on':'')+'" data-act="pshare" data-v="1">On</button><button class="'+(st.shareName===false?'on':'')+'" data-act="pshare" data-v="0">Off</button></div></div><div class="set-row" style="border:0;padding-bottom:0"><span>Gym on share pictures</span><div class="seg" style="width:130px"><button class="'+(st.shareGym!==false?'on':'')+'" data-act="pgym" data-v="1">On</button><button class="'+(st.shareGym===false?'on':'')+'" data-act="pgym" data-v="0">Off</button></div></div>';}
+function themeBlock(){var st=S.settings;return '<div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+THEMES.map(function(t){return '<button class="chip '+((st.theme||'iron')===t[0]?'on':'')+'" data-act="theme" data-t="'+t[0]+'"><i class="sw" style="background:linear-gradient(135deg,'+t[2]+' 50%,'+t[3]+' 50%)"></i>'+t[1]+'</button>';}).join('')+'</div><div class="sub" style="margin-top:8px">Tap a look to switch. It saves on its own.</div>';}
+function trainBlock(){var st=S.settings;
+  return '<div class="set-row" style="padding-top:0"><span>Units</span><div class="seg" style="width:140px"><button class="'+(U()==='lb'?'on':'')+'" data-act="unit" data-u="lb">lb</button><button class="'+(U()==='kg'?'on':'')+'" data-act="unit" data-u="kg">kg</button></div></div>'+
    '<div class="set-row"><span>Default rest (seconds)</span><input class="in" inputmode="numeric" data-set="rest" value="'+st.rest+'"></div>'+
    '<div class="set-row"><span>Bar weight ('+U()+')</span><input class="in" inputmode="decimal" data-set="bar" value="'+st.bar[U()]+'"></div>'+
-   '<div class="set-row" style="border:0;padding-bottom:0"><span>Warm-up scheme<br><span class="sub">percent x reps</span></span><input class="in" style="width:170px" data-set="warm" value="'+esc(st.warm)+'"></div></div>';
-  h+='<div class="sub" style="margin:8px 4px">Changing units only changes the label. Existing numbers are not converted.</div>';
-  h+='<div class="mhead">Body measurements</div><div class="card">'+PARTS.map(function(p){var l=lastMeasure(p);return '<button class="exrow" style="padding:10px 0" data-act="measure" data-p="'+p+'"><span class="grow">'+p+'</span><span class="sub">'+(l?nz(l.value)+' · '+dstr(l.date,{month:'short',day:'numeric'}):'Add')+'</span></button>';}).join('')+'</div>';
-  h+='<div class="mhead">Help</div><div class="card"><button class="btn wide" data-act="guide">Show the intro again</button></div>';
-  h+='<div class="mhead">Your data</div><div class="card"><button class="btn wide" data-act="export">Export backup</button><div class="gap" style="height:10px"></div><button class="btn wide" data-act="import">Restore from backup</button><div class="gap" style="height:10px"></div><button class="btn bad wide" data-act="erase">Erase everything</button></div>';
-  h+='<div class="sub" style="margin:10px 4px">Everything is stored in this browser on your phone. Nothing is sent anywhere.</div>';
-  h+='<div class="sub" style="margin:18px 4px 0;text-align:center">Lathe build 2026-12-09 (27) · swipe intro</div>';
+   '<div class="set-row" style="border:0;padding-bottom:0"><span>Warm-up scheme<br><span class="sub">percent x reps</span></span><input class="in" style="width:170px" data-set="warm" value="'+esc(st.warm)+'"></div>'+
+   '<div class="sub" style="margin:10px 0 0">Changing units only changes the label. Existing numbers are not converted.</div>';}
+function settingsLayer(){
+  var st=S.settings,sc=(scanOn()&&st.scanOK)?'<div class="sub" style="margin:10px 4px">Photo scan is allowed. <button class="tbtn" style="padding:0 2px" data-act="scanrevoke">Take permission back</button></div>':'';
+  return '<div class="layer"><div class="bar"><button class="ibtn big44" data-act="pop" aria-label="Close settings">'+ic('x')+'</button><div class="bt">Settings</div><span style="width:40px"></span></div><div class="scroll"><div class="mhead" style="margin-top:4px">Look</div><div class="card">'+themeBlock()+'</div><div class="mhead">Training</div><div class="card">'+trainBlock()+'</div><div class="mhead">Share pictures</div><div class="card">'+shareBlock()+'</div><div class="mhead">Your data and help</div><div class="card">'+dataBody()+'</div>'+sc+'<div class="sub" style="margin:18px 4px 0;text-align:center">Lathe build 2026-12-09 (29)</div></div></div>';
+}
+A.settings=function(){push({t:'settings'});};
+function dataBody(){return '<button class="btn wide" data-act="export">Export backup</button><div class="gap" style="height:10px"></div><button class="btn wide" data-act="import">Restore from backup</button><div class="gap" style="height:10px"></div><button class="btn wide" data-act="guide">Show the intro again</button><div class="gap" style="height:10px"></div><button class="btn bad wide" data-act="erase">Erase everything</button><div class="sub" style="margin:10px 0 0">Everything is stored in this browser on your phone. Nothing is sent anywhere.</div>';}
+function tabProfile(){
+  var st=S.settings,tot=S.workouts.length,vol=S.workouts.reduce(function(a,w){return a+wkVol(w);},0),pc=profileCard();
+  var h='<div class="row between"><div class="h1">Profile</div><button class="ibtn big44" data-act="settings" aria-label="Settings">'+ic('gear')+'</button></div>'+pc.head+'<div class="kpis" style="margin-top:14px"><div class="kpi"><b>'+tot+'</b><span>Workouts logged</span></div><div class="kpi"><b>'+nz(vol)+'</b><span>Lifetime volume ('+U()+') <button class="tbtn" style="padding:0 4px" data-act="info" data-k="volume" aria-label="What is volume?">'+ic('info')+'</button></span></div></div>';
+  var days=st.lastBackup?Math.floor((Date.now()-st.lastBackup)/864e5):null;
+  if(tot&&(days==null||days>14))h+='<div class="warnbox" style="margin-top:14px">'+(days==null?'You have never saved a backup.':'Your last backup was '+days+' days ago.')+' Your data lives only on this phone. <button class="tbtn" style="padding:0 2px" data-act="export">Back up now</button></div>';
+  var left=['about','goals','body','friends'].filter(function(k){return secState(k)==='todo';}).length;
+  h+=(left?'<div class="sub" style="margin:16px 4px 10px">'+left+' of 4 to set up. Skip any you do not need.</div>':'<div style="margin-top:16px"></div>')+pc.body;
   return h;
 }
 function lastMeasure(p){var l=null;S.measures.forEach(function(m){if(m.part===p&&(!l||m.date>l.date))l=m;});return l;}
@@ -637,6 +656,7 @@ setInterval(tick,500);
 
 /* ---------- layers ---------- */
 var R={};
+R.settings=settingsLayer;
 R.menu=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none">'+(l.title?'<div class="stitle">'+esc(l.title)+'</div>':'')+l.items.map(function(it,i){return '<button class="mi '+(it.danger?'danger':'')+'" data-act="mi" data-i="'+i+'">'+esc(it.label)+'</button>';}).join('')+'<button class="mi" data-act="pop">Cancel</button></div></div>';};
 R.text=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle">'+esc(l.title)+'</div>'+(l.multiline?'<textarea id="tin" class="in" rows="'+(l.rows||5)+'" data-autofocus>'+esc(l.value)+'</textarea>':'<input id="tin" class="in wide" '+(l.numeric?'inputmode="decimal"':'')+' value="'+esc(l.value)+'" data-autofocus>')+'<div class="row" style="margin-top:12px"><button class="btn grow" data-act="pop">Cancel</button><button class="btn acc grow" data-act="tok">'+esc(l.ok||'Save')+'</button></div></div></div>';};
 R.confirm=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle" style="font-weight:600">'+esc(l.msg)+'</div><div class="row" style="margin-top:12px"><button class="btn grow" data-act="pop">Cancel</button><button class="btn grow '+(l.danger?'':'acc')+'" '+(l.danger?'style="background:var(--bad);color:#fff"':'')+' data-act="cok">'+esc(l.ok)+'</button></div></div></div>';};
@@ -720,7 +740,7 @@ R.focus=function(l){var w=cur(),e=w.exercises[l.ei],f=focusStats(w,e),t=exType(e
   [['Total volume',nz(f.vol)+' '+U()],['Change vs last time',f.inc==null?'No previous workout':(f.inc>0?'+':'')+Math.round(f.inc)+'%'],['Total reps',nz(f.reps)+(t==='t'?' sec':' reps')],['Weight per rep',nz(f.wpr)+' '+U()]].map(function(r){return '<div class="set-row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('')+'<div class="sub" style="margin-top:10px">Counts every non-warm-up set, using the grey suggested numbers for sets you have not typed in yet.</div></div></div>';};
 R.warm=function(l){
   var list=warmList(+l.top||0);
-  return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle">Warm-up sets</div><label class="lbl" for="wt">Top working weight ('+U()+')</label><input id="wt" class="in wide" inputmode="decimal" value="'+esc(l.top)+'" data-autofocus><div id="wres" style="margin:12px 0">'+warmRes(list)+'</div><button class="btn acc wide" data-act="warmins">Insert</button><div class="sub" style="margin-top:8px;text-align:center">Change the scheme in Profile. Weights round to '+(U()==='lb'?5:2.5)+' '+U()+'.</div></div></div>';
+  return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle">Warm-up sets</div><label class="lbl" for="wt">Top working weight ('+U()+')</label><input id="wt" class="in wide" inputmode="decimal" value="'+esc(l.top)+'" data-autofocus><div id="wres" style="margin:12px 0">'+warmRes(list)+'</div><button class="btn acc wide" data-act="warmins">Insert</button><div class="sub" style="margin-top:8px;text-align:center">Change the scheme in Settings (the gear on Profile). Weights round to '+(U()==='lb'?5:2.5)+' '+U()+'.</div></div></div>';
 };
 function warmRes(list){return list.length?list.map(function(s){return '<div class="row" style="padding:5px 0;font-size:18px"><b style="color:var(--acc);width:30px">W</b><span>'+nz(s.w)+' '+U()+' × '+s.r+'</span></div>';}).join(''):'<div class="empty">Enter a weight above.</div>';}
 R.meas=function(l){
@@ -737,6 +757,8 @@ function renderLayers(){
   var f=$('#layers [data-autofocus]')||$('#wk [data-autofocus]');if(f){try{f.focus();if(f.select&&f.tagName==='INPUT')f.select();}catch(e){}}
 }
 function applyTheme(){document.documentElement.setAttribute('data-theme',S.settings.theme||'iron');}
+function growNotes(){document.querySelectorAll('textarea.xnote,textarea[data-f=wnote]').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});}
+document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.tagName==='TEXTAREA'&&(t.classList.contains('xnote')||t.dataset.f==='wnote')){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';}});
 function render(){
   pc.clear();applyTheme();
   var sc={m:$('#main').scrollTop,w:$('.wk-scroll')?$('.wk-scroll').scrollTop:0,l:$$('#layers .scroll').map(function(n){return n.scrollTop;})};
@@ -747,6 +769,7 @@ function render(){
   $$('#layers .scroll').forEach(function(n,i){if(sc.l[i]!=null)n.scrollTop=sc.l[i];});
   var cs=$('#calscroll');if(cs&&!wasCal)cs.scrollTop=cs.scrollHeight;
   var pf=$('#wk [data-autofocus]');
+  growNotes();
   tick();
 }
 
@@ -876,7 +899,7 @@ A.warmins=function(){var l=top(),list=warmList(+l.top||0);if(!list.length){toast
   e.sets=e.sets.filter(function(s){return !(s.k==='W'&&!s.done&&s.w===''&&s.r==='');});
   e.sets=list.map(function(s){return {w:s.w,r:s.r,done:false,k:'W'};}).concat(e.sets);ui.stack.pop();persist();render();toast('Added '+list.length+' warm-up sets');};
 /* profile */
-A.tipgo=function(){S.settings.tipTheme=true;save();ui.tab='profile';ui.tabChanged=true;render();};
+A.tipgo=function(){S.settings.tipTheme=true;save();push({t:'settings'});};
 A.tipx=function(){S.settings.tipTheme=true;save();render();};
 A.theme=function(d){S.settings.theme=d.t;save();render();};
 A.unit=function(d){S.settings.unit=d.u;save();render();};
@@ -1070,7 +1093,7 @@ A.wkins=function(d){push({t:'insights',id:d.id});};
 
 /* ---------- number explanations ---------- */
 var INFO={
- volume:['Volume','Volume is the total weight you moved. For every completed set it multiplies weight by reps, then adds all the sets together. Example: 3 sets of 135 lb × 10 reps = 4,050 lb.','Warm-up sets do not count. Timed exercises count as 0. For bodyweight exercises only the extra weight you add counts. The unit follows your setting in Profile.'],
+ volume:['Volume','Volume is the total weight you moved. For every completed set it multiplies weight by reps, then adds all the sets together. Example: 3 sets of 135 lb × 10 reps = 4,050 lb.','Warm-up sets do not count. Timed exercises count as 0. For bodyweight exercises only the extra weight you add counts. The unit follows your setting in Settings (the gear on Profile).'],
  sets:['Sets','The number of completed working sets. Warm-up sets are not counted.',''],
  duration:['Duration','The time from when you started the workout to when you tapped Finish. If you finish late, it runs long. You can fix it from History with Edit.',''],
  prs:['PRs','A personal record means your estimated one rep max on an exercise beat everything you did on it before (for bodyweight exercises, most reps). The first time you do an exercise does not count.','']
@@ -1107,12 +1130,12 @@ function weekStreak(goal){
 function punchCard(){
   var ws=weekStart(Date.now()),days={},goal=S.settings.goal||3,labs=['M','T','W','T','F','S','S'],today=dkey(Date.now());
   S.workouts.forEach(function(w){if(w.start>=ws&&w.start<ws+7*864e5)days[dkey(w.start)]=1;});
-  var n=Object.keys(days).length,st=weekStreak(goal),h='<div class="card punch"><div class="row between"><b>This week</b><span class="sub">'+n+' of '+goal+' days</span></div><div class="pdots">';
+  var n=Object.keys(days).length,st=weekStreak(goal),h='<div class="card punch"><div class="row between"><b>This week</b><span class="sub">'+n+' of '+goal+' days'+(st>0?' · '+st+' wk streak':'')+'</span><button class="tbtn" style="padding:0" data-act="tab" data-t="stats">Plan ›</button></div><div class="pdots">';
   for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(d.getDate()+i);var k=dkey(d.getTime());h+='<div class="pd'+(days[k]?' on':'')+(k===today?' today':'')+'" aria-label="'+labs[i]+(days[k]?', trained':'')+'"><i>'+(days[k]?ic('check',3.2):'')+'</i><span>'+labs[i]+'</span></div>';}
-  h+='</div><div class="insn" style="margin-top:8px">'+(st>0?st+' week'+(st===1?'':'s')+' in a row at '+goal+' days or more.':'Hit '+goal+' days this week to start a streak. You can change the goal in Profile.')+'</div><button class="tbtn" style="padding:6px 0 0" data-act="tab" data-t="stats">Weekly plan and timeline ›</button></div>';
+  h+='</div></div>';
   return h;
 }
-function fitCard(){return '<div class="card" style="margin:14px 0 0"><b>Trim one of my workouts</b><div class="sub" style="margin:2px 0 10px">Pick your minutes. I shrink a template or your last workout to fit.</div><div class="row">'+[20,30,45].map(function(m){return '<button class="btn grow" data-act="fit" data-m="'+m+'">'+m+' min</button>';}).join('')+'</div></div>';}
+function fitCard(){return dd('fit','Short on time?','Trim a workout',function(){return '<div class="sub" style="margin:0 0 10px">Pick your minutes. I shrink a template or your last workout to fit.</div><div class="row">'+[20,30,45].map(function(m){return '<button class="btn grow" data-act="fit" data-m="'+m+'">'+m+' min</button>';}).join('')+'</div>';});}
 var SET_SEC=40,MOVE_SEC=60;
 function estSecs(list){
   var total=0,i=0,lastRest=0;
@@ -1287,8 +1310,8 @@ function placeChips(){
   h+=tile('','Full gym','Every machine and bar',!cp);
   S.places.forEach(function(p){h+=tile(p.id,p.name,p.gear.length?p.gear.length+' kind'+(p.gear.length>1?'s':'')+' of gear':'No equipment',cp&&cp.id===p.id);});
   h+='<button class="ptile padd" data-act="placenew"><span class="pn">+ Add a place</span><span class="ps">Home, hotel, garage</span></button></div>';
-  if(!S.places.length)h+='<div class="insn" style="margin:0 0 6px">Not at a full gym? Tap one to start, tick the gear you have, and save. Takes about 30 seconds.</div><div class="chips" style="flex-wrap:wrap;overflow:visible;padding:0 0 6px">'+PRESETS.slice(1).map(function(pr,i){return '<button class="chip" style="color:var(--acc)" data-act="placequick" data-i="'+(i+1)+'">+ '+pr[0]+'</button>';}).join('')+'</div>';
-  h+='<div class="insn" style="margin:2px 0 4px">'+(cp?esc(cp.gear.length?cp.gear.map(function(g){return GEARN[g];}).join(', '):'No equipment')+', plus bodyweight moves. <button class="tbtn" style="padding:0 2px" data-act="placeedit" data-id="'+cp.id+'">Edit gear</button>':'Using everything a full gym has.')+'</div>';
+  if(!S.places.length)h+='<div class="chips" style="flex-wrap:wrap;overflow:visible;padding:0 0 6px">'+PRESETS.slice(1).map(function(pr,i){return '<button class="chip" style="color:var(--acc)" data-act="placequick" data-i="'+(i+1)+'">+ '+pr[0]+'</button>';}).join('')+'</div>';
+  h+=(cp?'<div class="insn" style="margin:2px 0 4px">'+esc(cp.gear.length?cp.gear.map(function(g){return GEARN[g];}).join(', '):'No equipment')+', plus bodyweight moves. <button class="tbtn" style="padding:0 2px" data-act="placeedit" data-id="'+cp.id+'">Edit gear</button></div>':'');
   return h;
 }
 A.placequick=function(d){var pr=PRESETS[+d.i];push({t:'place',isNew:true,draft:{id:uid(),name:pr[0],gear:pr[1].slice()}});};
@@ -1363,7 +1386,7 @@ function scanPhoto(file){
 }
 function quickCard(){
   var lv=S.settings.level||'beginner',sp=S.settings.split||'full',first=!S.workouts.length,open=!!ui.qbOpen;
-  var h='<div class="card" style="margin:14px 0 0"><b>'+(first?'Start here: your first workout in 30 seconds':'Build a workout from the gear around you')+'</b><div class="sub" style="margin:2px 0 12px">'+(first?'Tell Lathe where you are training, then tap a time. You get a workout made only from the gear you have. You can change the split and level any time.':'Pick where you are, then tap a time. Lathe uses only the gear you have and swaps any move you cannot do.')+'</div><div class="lbl" style="margin:0 0 2px">Where are you training?</div>'+placeChips();
+  var h='<div class="card" style="margin:14px 0 0"><b>'+(first?'Your first workout in 30 seconds':'Build a workout from the gear around you')+'</b>'+(first?'<div class="sub" style="margin:2px 0 8px">Tell Lathe where you are training, then tap a time.</div>':'<div style="height:8px"></div>')+'<div class="lbl" style="margin:0 0 2px">Where are you training?</div>'+placeChips();
   if(scanOn())h+='<div class="soon"><span class="sb">New</span>In Add a place, tap Scan gear from a photo. Lathe asks an AI service what gear it sees. Nothing is sent without your OK first.</div>';
   h+='<div class="qsum"><span><b>'+SPLITS[sp].n+'</b> · '+LV[lv].n+'</span><button class="tbtn" data-act="qbtog">'+(open?'Done':'Change split or level')+'</button></div>';
   if(!open){var nx=nextSplit();if(nx&&nx.last!=='full'&&nx.next!==sp)h+='<div class="insn" style="margin:0 0 4px">Last split workout: '+SPLITS[nx.last].n+' ('+(nx.days<1?'today':nx.days+' day'+(nx.days>1?'s':'')+' ago')+'). Next up: <button class="tbtn" style="padding:0 2px" data-act="split" data-v="'+nx.next+'">'+SPLITS[nx.next].n+'</button></div>';}
@@ -1428,12 +1451,12 @@ R.fbinfo=function(){
 
 /* ---------- first-run guide (optional) ---------- */
 var GSTEPS=[
- {t:'Welcome',x:'A quick tour of six short screens. You can skip it any time, and open it again from Profile.',v:function(){return '<div class="card" style="text-align:center;padding:26px 14px"><div class="big" style="font-size:30px">Start. Log. Finish.</div></div>';}},
+ {t:'Welcome',x:'A quick tour of six short screens. You can skip it any time, and open it again from Settings (the gear on Profile).',v:function(){return '<div class="card" style="text-align:center;padding:26px 14px"><div class="big" style="font-size:30px">Start. Log. Finish.</div></div>';}},
  {t:'Start a workout',x:'Tap Start Workout and add exercises as you go. Short on time? Use Quick full-body workout. Pick your level and 20, 30, or 45 minutes.',v:function(){return '<div style="pointer-events:none"><div class="btn acc wide">Start Workout</div><div class="card" style="margin-top:12px"><b>Quick full-body workout</b><div class="seg" style="margin:10px 0"><button>Beginner</button><button class="on">Intermediate</button><button>Advanced</button></div><div class="row"><div class="btn acc grow">20 min</div><div class="btn acc grow">30 min</div><div class="btn acc grow">45 min</div></div></div></div>';}},
  {t:'Log your sets',x:'Type your weight and reps, then tap the check. Grey numbers are suggestions from your last workout. A rest timer starts on its own.',v:function(){return '<div class="card" style="padding:12px 0;pointer-events:none"><div class="sethead" style="padding:0 16px"><span>Set</span><span>Previous</span><span>lb</span><span>Reps</span><span>'+ic('check',2.6).replace('<svg','<svg style="width:18px;height:18px"')+'</span></div><div class="set done"><button class="setn">1</button><div class="prev">135 lb × 8</div><input class="in" value="135" tabindex="-1" readonly><input class="in" value="8" tabindex="-1" readonly><button class="chk">'+ic('check',3)+'</button></div><div class="restln"><span>1:30</span></div><div class="set"><button class="setn">2</button><div class="prev">135 lb × 8</div><input class="in" placeholder="135" tabindex="-1" readonly><input class="in" placeholder="8" tabindex="-1" readonly><button class="chk">'+ic('check',3)+'</button></div></div>';}},
  {t:'Fix mistakes fast',x:'Swipe a set left to delete it. Tap Undo if you slip. Tap the set number for more options, like marking a warm-up set.',v:function(){return '<div class="card" style="padding:0;overflow:hidden;pointer-events:none"><div class="swrap" style="margin:0"><div class="sdel">Delete</div><div class="set" style="transform:translateX(-96px)"><button class="setn">2</button><div class="prev">135 lb × 8</div><input class="in" value="135" tabindex="-1" readonly><input class="in" value="8" tabindex="-1" readonly><button class="chk">'+ic('check',3)+'</button></div></div></div>';}},
  {t:'Finish and share',x:'Tap Finish when you are done. You get a summary picture to send to a friend, plus training insights. You can rate how it felt, or skip that.',v:function(){return '<div class="card" style="pointer-events:none"><div style="color:var(--acc);font-family:var(--font-h);text-transform:var(--tt);font-weight:700">Workout complete</div><div class="h2" style="margin:2px 0 10px">Full body</div><div class="kpis"><div class="kpi"><b>32m</b><span>Duration</span></div><div class="kpi"><b>6</b><span>Sets</span></div></div><div class="seg" style="margin-top:12px"><button>Easy</button><button class="on">Medium</button><button>Hard</button></div></div>';}},
- {t:'Make it yours',x:'Pick a look in Profile under Theme. Your workouts stay on this phone, so export a backup from Profile now and then.',v:function(){return '<div class="chips" style="flex-wrap:wrap;overflow:visible;pointer-events:none"><span class="chip on">Iron</span><span class="chip">Hazard</span><span class="chip">Varsity</span><span class="chip">Night</span></div>';}}
+ {t:'Make it yours',x:'Pick a look now. You can change it any time with the gear on Profile. Your workouts stay on this phone, so back them up from there now and then.',v:function(){return themeBlock();}}
 ];
 R.guide=function(l){
   var st=GSTEPS[l.i],n=GSTEPS.length,last=l.i===n-1,dots='';
@@ -1448,7 +1471,7 @@ A.guide=function(){push({t:'guide',i:0});};
 
 /* ---------- iPhone app bridge (does nothing in a normal browser) ---------- */
 var restPerm=null;
-function hap(kind){if(!NATIVE)return;var H=plug('Haptics');if(!H)return;try{if(kind==='ok')H.notification({type:'SUCCESS'});else H.impact({style:'MEDIUM'});}catch(e){}}
+function hap(kind){if(!NATIVE)return;var H=plug('Haptics');if(!H)return;try{if(kind==='ok')H.notification({type:'SUCCESS'});else H.impact({style:'HEAVY'});}catch(e){}}
 function restNotify(endTs){
   if(!NATIVE)return;var L=plug('LocalNotifications');if(!L)return;
   try{var go=function(){L.cancel({notifications:[{id:1001}]});L.schedule({notifications:[{id:1001,title:'Rest is over',body:'Time for your next set.',schedule:{at:new Date(endTs)}}]});};
@@ -1521,7 +1544,7 @@ function planBlock(){
   h+='<div class="mhead" style="margin-top:16px">Rep ranges this week</div>'+zoneBar(zs)+(note?'<div class="insn" style="margin-top:6px">'+note+'</div>':'');
   var gaps=MUS6.filter(function(k){return W.m[k].sets<T.lo;}).sort(function(a,b){return (T.lo-W.m[b].sets)-(T.lo-W.m[a].sets);}).slice(0,3),left=7-((new Date().getDay()+6)%7);
   h+='<div class="mhead" style="margin-top:16px">What to do next</div><div class="insp" style="margin:0">'+(gaps.length?'Biggest gaps: '+gaps.map(function(k){return k+' ('+(T.lo-W.m[k].sets)+' more)';}).join(', ')+'. You have '+left+' day'+(left===1?'':'s')+' left this week, counting today.':'Every muscle has reached the low end of its range. Nice.')+'</div>';
-  h+='<button class="tbtn" style="padding:10px 0 0" data-act="wpinfo">How this works and the research</button></div>';
+  h+='<button class="tbtn" style="padding:10px 0 0;min-height:44px" data-act="wpinfo">How this works and the research</button></div>';
   // timeline
   var st=targetStreak(f),ws8=weekStarts(8).reverse(),oks=ws8.map(function(w){return onTarget(weekRep(w),f);}),okN=oks.filter(Boolean).length;
   var d4=0,w4=weekStarts(5).slice(1);w4.forEach(function(w){d4+=weekRep(w).days;});
@@ -1568,24 +1591,50 @@ A.wpinfo=function(){push({t:'wpinfo'});};
 
 /* ---------- profile ---------- */
 function ageNote(){var a=+(S.profile&&S.profile.age);return a&&a<40?' The younger adults in those studies were about 20 to 35.':' If you are 40 or older, 2 sessions a week is the safer choice. That last part is my suggestion.';}
+function hasData(k){var st=S.settings,P=S.profile||{};
+  if(k==='about')return !!((P.name||'').trim()||P.age||P.heightCm);
+  if(k==='body')return S.measures.length>0;
+  if(k==='friends')return (S.friends||[]).length>0;
+  if(k==='goals')return !!((P.note||'').trim()||st.focus!=='grow'||st.goal!==3);
+  return false;}
+function secMark(k){return (S.settings.setup||{})[k]||'';}
+function secState(k){return (hasData(k)||secMark(k)==='done')?'done':(secMark(k)==='skip'?'skip':'todo');}
+function secSub(k,info){var s=secState(k);return s==='done'?info:(s==='skip'?'Skipped. Tap to set up.':'Not set up yet');}
+function setSec(k,v){S.settings.setup=S.settings.setup||{};S.settings.setup[k]=v;}
+A.secdone=function(d){setSec(d.k,hasData(d.k)?'done':'skip');ui.acc={};save();render();};
+A.secskip=function(d){setSec(d.k,'skip');ui.acc={};save();render();};
+function secFoot(k){if(secMark(k)==='done')return '';return '<button class="btn acc wide" style="margin-top:14px" data-act="secdone" data-k="'+k+'">Done</button>';}
+function secTop(k){return (!hasData(k)&&secMark(k)==='')?'<div style="text-align:right;margin:-8px 0 4px"><button class="tbtn" style="min-height:44px" data-act="secskip" data-k="'+k+'">Skip for now</button></div>':'';}
+function heightTxt(P){if(!P.heightCm)return '';if(U()==='lb'){var t=Math.round((+P.heightCm)/2.54),ft=Math.floor(t/12);return ft+' ft '+(t-ft*12)+' in';}return Math.round(+P.heightCm)+' cm';}
+function dd(k,title,sub,body,pill){var o=!!ui.acc[k];return '<div class="card dd'+(o?' open':'')+'"><button class="dd-h" data-act="dd" data-k="'+k+'" aria-expanded="'+o+'"><span class="dd-m"><span class="dd-t">'+title+'</span><span class="dd-s">'+esc(sub||'')+'</span></span>'+(pill?'<span class="dd-pill">'+pill+'</span>':'')+'</button>'+(o?'<div class="dd-b">'+body()+'</div>':'')+'</div>';}
+A.dd=function(d){var o=!!ui.acc[d.k];ui.acc={};if(!o)ui.acc[d.k]=true;render();};
+var THEMES=[['iron','Iron','#0c0c0d','#e63a2e'],['hazard','Hazard','#0e0e0c','#f5c518'],['varsity','Varsity','#0a1730','#f2b705'],['night','Night','#000','#0095f6']];
 function profileCard(){
   var P=S.profile||{},st=S.settings,f=st.focus||'grow',nm=(P.name||'').trim(),lw=lastMeasure('Weight'),first=S.workouts.length?S.workouts[S.workouts.length-1].start:0;
-  var h='<div class="card" style="display:flex;align-items:center;gap:14px"><label class="avatar" aria-label="Change profile photo">'+(P.photo?'<img alt="" src="'+P.photo+'">':esc((nm[0]||'L').toUpperCase()))+'<input id="pphoto" type="file" accept="image/*" hidden><span class="cam">+</span></label><div class="grow"><div class="h2" style="margin:0">'+(nm?'Hi, '+esc(nm):'Welcome')+'</div><div class="sub">'+(first?'Training with Lathe since '+dstr(first,{month:'long',year:'numeric'}):'Add a few details to make it yours.')+'</div><div class="sub" style="margin-top:4px">Tap the circle to '+(P.photo?'change':'add')+' your photo.'+(P.photo?' <button class="tbtn" style="padding:0 2px" data-act="pphotodel">Remove</button>':'')+'</div></div></div>';
-  h+='<div class="mhead">About you</div><div class="card">';
-  h+='<div class="set-row" style="padding-top:0"><span>Name</span><input class="in" style="width:170px;text-align:right" data-pro="name" maxlength="30" autocomplete="given-name" value="'+esc(P.name||'')+'" placeholder="Your name" aria-label="Name"></div>';
-  h+='<div class="set-row"><span>Age</span><input class="in" inputmode="numeric" data-pro="age" value="'+esc(P.age||'')+'" placeholder="Years" aria-label="Age"></div>';
+  var h='<div class="card" style="display:flex;align-items:center;gap:14px"><label class="avatar" aria-label="Change profile photo">'+(P.photo?'<img alt="" src="'+P.photo+'">':esc((nm[0]||'L').toUpperCase()))+'<input id="pphoto" type="file" accept="image/*" hidden><span class="cam">+</span></label><div class="grow"><div class="h2" style="margin:0">'+(nm?'Hi, '+esc(nm):'Welcome')+'</div><div class="sub">'+(first?'Training with Lathe since '+dstr(first,{month:'long',year:'numeric'}):(nm?'':'Add a few details to make it yours.'))+'</div><div class="sub" style="margin-top:4px">Tap the circle to '+(P.photo?'change':'add')+' your photo.'+(P.photo?' <button class="tbtn" style="padding:0 2px" data-act="pphotodel">Remove</button>':'')+'</div></div></div>';
+  var head=h;h='';
+  var ab='';
+  ab+='<div class="set-row" style="padding-top:0"><span>Name</span><input class="in" style="width:170px;text-align:right" data-pro="name" maxlength="30" autocomplete="given-name" value="'+esc(P.name||'')+'" placeholder="Your name" aria-label="Name"></div>';
+  ab+='<div class="set-row"><span>Age</span><input class="in" inputmode="numeric" data-pro="age" value="'+esc(P.age||'')+'" placeholder="Years" aria-label="Age"></div>';
   if(U()==='lb'){var tin=P.heightCm?(+P.heightCm)/2.54:0,ft=tin?Math.floor(tin/12):'',inch=tin?Math.round(tin-ft*12):'';if(inch===12){ft++;inch=0;}
-    h+='<div class="set-row"><span>Height</span><span class="row" style="gap:6px"><input id="hft" class="in" style="width:64px" inputmode="numeric" data-pro="hft" value="'+ft+'" placeholder="ft" aria-label="Height, feet"><input id="hin" class="in" style="width:64px" inputmode="numeric" data-pro="hin" value="'+inch+'" placeholder="in" aria-label="Height, inches"></span></div>';}
-  else h+='<div class="set-row"><span>Height (cm)</span><input class="in" inputmode="decimal" data-pro="hcm" value="'+(P.heightCm?Math.round(+P.heightCm):'')+'" placeholder="cm" aria-label="Height in centimeters"></div>';
-  h+='<div class="set-row"><span>Weight ('+U()+')<br><span class="sub">'+(lw?'Last: '+nz(lw.value)+' on '+dstr(lw.date,{month:'short',day:'numeric'}):'Not logged yet')+'</span></span><span class="row" style="gap:6px"><input id="pw" class="in" style="width:92px" inputmode="decimal" placeholder="'+(lw?nz(lw.value):U())+'" aria-label="Weight"><button class="btn acc sm" data-act="pweight">Log</button></span></div>';
-  h+='<div class="set-row"><span>Name on share pictures</span><div class="seg" style="width:130px"><button class="'+(st.shareName!==false?'on':'')+'" data-act="pshare" data-v="1">On</button><button class="'+(st.shareName===false?'on':'')+'" data-act="pshare" data-v="0">Off</button></div></div>'+'<div class="set-row" style="border:0;padding-bottom:0"><span>Gym on share pictures</span><div class="seg" style="width:130px"><button class="'+(st.shareGym!==false?'on':'')+'" data-act="pgym" data-v="1">On</button><button class="'+(st.shareGym===false?'on':'')+'" data-act="pgym" data-v="0">Off</button></div></div></div>';
-  h+='<div class="sub" style="margin:8px 4px">Each time you tap Log, your weight is added to your Weight history. <button class="tbtn" style="padding:0 2px" data-act="measure" data-p="Weight">See history</button> Your details stay on this phone and are saved in your backup file.</div>';
-  h+='<div class="mhead">Your goals</div><div class="card"><div class="lbl" style="margin:0 0 6px">I am training to</div><div class="seg">'+['grow','maintain','strength'].map(function(k){return '<button class="'+(f===k?'on':'')+'" data-act="pfocus" data-v="'+k+'">'+FOCUS[k].n+'</button>';}).join('')+'</div><div class="insn" style="margin:8px 0 14px">'+FOCUS[f].d+'</div>';
-  h+='<div class="lbl" style="margin:0 0 6px">Days a week I want to train</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[1,2,3,4,5,6,7].map(function(n){return '<button class="chip '+((st.goal||3)===n?'on':'')+'" data-act="pdays" data-n="'+n+'">'+n+'</button>';}).join('')+'</div>';
-  h+='<label class="lbl" for="pnote">In my own words</label><textarea id="pnote" class="in" rows="2" maxlength="200" data-pro="note" placeholder="Like: squat 315 by June, or stay lean and strong">'+esc(P.note||'')+'</textarea><div class="insn" style="margin-top:8px">Your goal and weekly days also drive the plan on the Stats tab.</div></div>';
-  if(scanOn()&&st.scanOK)h+='<div class="sub" style="margin:10px 4px">Photo scan is allowed. <button class="tbtn" style="padding:0 2px" data-act="scanrevoke">Take permission back</button></div>';
-  h+=friendsBlock();
-  return h;
+    ab+='<div class="set-row"><span>Height</span><span class="row" style="gap:6px"><input id="hft" class="in" style="width:64px" inputmode="numeric" data-pro="hft" value="'+ft+'" placeholder="ft" aria-label="Height, feet"><input id="hin" class="in" style="width:64px" inputmode="numeric" data-pro="hin" value="'+inch+'" placeholder="in" aria-label="Height, inches"></span></div>';}
+  else ab+='<div class="set-row"><span>Height (cm)</span><input class="in" inputmode="decimal" data-pro="hcm" value="'+(P.heightCm?Math.round(+P.heightCm):'')+'" placeholder="cm" aria-label="Height in centimeters"></div>';
+  ab+='<div class="set-row"><span>Weight ('+U()+')<br><span class="sub">'+(lw?'Last: '+nz(lw.value)+' on '+dstr(lw.date,{month:'short',day:'numeric'}):'Not logged yet')+'</span></span><span class="row" style="gap:6px"><input id="pw" class="in" style="width:92px" inputmode="decimal" placeholder="'+(lw?nz(lw.value):U())+'" aria-label="Weight"><button class="btn acc sm" data-act="pweight">Log</button></span></div>';
+  ab+='<div class="sub" style="margin:8px 4px">Each time you tap Log, your weight is added to your Weight history. <button class="tbtn" style="padding:0 2px" data-act="measure" data-p="Weight">See history</button> Your details stay on this phone and are saved in your backup file.</div>';
+  var gb='<div class="lbl" style="margin:0 0 6px">I am training to</div><div class="seg">'+['grow','maintain','strength'].map(function(k){return '<button class="'+(f===k?'on':'')+'" data-act="pfocus" data-v="'+k+'">'+FOCUS[k].n+'</button>';}).join('')+'</div><div class="insn" style="margin:8px 0 14px">'+FOCUS[f].d+'</div>';
+  gb+='<div class="lbl" style="margin:0 0 6px">Days a week I want to train</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[1,2,3,4,5,6,7].map(function(n){return '<button class="chip '+((st.goal||3)===n?'on':'')+'" data-act="pdays" data-n="'+n+'">'+n+'</button>';}).join('')+'</div>';
+  gb+='<label class="lbl" for="pnote">In my own words</label><textarea id="pnote" class="in" rows="2" maxlength="200" data-pro="note" placeholder="Like: squat 315 by June, or stay lean and strong">'+esc(P.note||'')+'</textarea><div class="insn" style="margin-top:8px">Your goal and weekly days also drive the plan on the Stats tab.</div>';
+  var F=S.friends||[],nmv=(P.name||'').trim(),nb=PARTS.filter(function(x){return lastMeasure(x);}).length;
+  var aboutInfo=[nmv,P.age?P.age+' yrs':'',heightTxt(P),lw?nz(lw.value)+' '+U():''].filter(Boolean).join(' · ')||'Saved';
+  var goalInfo=FOCUS[f].n+' · '+(st.goal||3)+' days a week'+((P.note||'').trim()?' · '+(P.note||'').trim():'');
+  var bodyInfo=(lw?'Weight '+nz(lw.value)+' '+U():'Logged')+(nb>1?' · '+nb+' tracked':'');
+  var frInfo=F.length?F.length+(F.length===1?' friend':' friends'):'No friends yet';
+  var td=function(k){return secState(k)==='todo'?'Set up':'';};
+  h+=dd('about','About you',secSub('about',aboutInfo),function(){return secTop('about')+ab+secFoot('about');},td('about'));
+  h+=dd('goals','Your goals',secSub('goals',goalInfo),function(){return secTop('goals')+gb+secFoot('goals');},td('goals'));
+  h+=dd('body','Body measurements',secSub('body',bodyInfo),function(){return secTop('body')+bodyBody()+secFoot('body');},td('body'));
+  h+=dd('friends','Friends',secSub('friends',frInfo),function(){return secTop('friends')+friendsBody()+secFoot('friends');},td('friends'));
+  return {head:head,body:h};
 }
 A.pweight=function(){var el=$('#pw'),v=parseFloat(((el&&el.value)||'').replace(',','.'));if(!isFinite(v)||v<=0){toast('Type your weight first');return;}S.measures.push({id:uid(),part:'Weight',value:v,date:Date.now()});save();toast('Weight saved');render();};
 A.pdays=function(d){S.settings.goal=+d.n;save();render();};
@@ -1622,17 +1671,17 @@ function friendStats(c){
   var a=c.d+' of '+(c.gd||'?')+' days this week',b=c.sk>1?c.sk+'-week streak on goal':'',e=c.tw+' workouts logged';
   return [a,b,e].filter(Boolean).join(' · ');
 }
-function friendsBlock(){
-  var F=S.friends||[];
-  var h='<div class="mhead">Friends</div>';
-  if(!F.length)h+='<div class="card"><div class="sub">Send a friend card by text. When your friend taps it, you show up in their Friends list. They send you theirs the same way. Cards do not update on their own. Send a new one to refresh it.</div></div>';
+function friendsBody(){
+  var F=S.friends||[],h='';
+  if(!F.length)h+='<div class="sub" style="margin-bottom:12px">Send a friend card by text. When your friend taps it, you show up in their Friends list. They send you theirs the same way. Cards do not update on their own. Send a new one to refresh it.</div>';
   F.forEach(function(c){
     var old=Math.floor((Date.now()-c.t)/864e5);
     h+=cardView(c,'<div class="fs" style="display:flex;justify-content:space-between;align-items:center">Card from '+(old<1?'today':old+' day'+(old>1?'s':'')+' ago')+'<button class="tbtn" data-act="fdel" data-id="'+esc(c.id)+'">Remove</button></div>');
   });
-  h+='<div class="row" style="gap:8px;margin-top:8px"><button class="btn acc grow" data-act="fsend">Send my card</button><button class="btn grow" data-act="fpaste">Paste a card</button></div>';
+  h+='<button class="btn acc wide" style="margin-top:'+(F.length?'12':'0')+'px" data-act="faddmenu">Add a friend</button>';
   return h;
 }
+A.faddmenu=function(){menu('Add a friend',[{label:'Send my card',fn:A.fsend},{label:'Paste a card',fn:A.fpaste}]);};
 function cardView(c,mini){
   var n=Math.max(1,Math.min(7,c.gd||3)),dots='';for(var i=0;i<n;i++)dots+='<i class="'+(i<c.d?'on':'')+'"></i>';
   var lifts=c.lifts.map(function(l){return '<div class="fl"><span>'+esc(l[0])+'</span><b>'+l[1]+' '+c.u+'</b></div>';}).join('');
@@ -1735,6 +1784,8 @@ document.addEventListener('input',function(ev){
   else if(t.id==='pt'){var lp=top();lp.target=t.value;$('#plres').innerHTML=plateCalc(lp);}
   else if(t.id==='wt'){var lw=top();lw.top=t.value;$('#wres').innerHTML=warmRes(warmList(+t.value||0));}
 });
+/* redraw after a field is saved, but not while the next field is being tapped (a redraw would drop its focus and keyboard) */
+function softRender(){setTimeout(function(){var a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))render();},60);}
 document.addEventListener('change',function(ev){
   var t=ev.target,d=t.dataset;
   if(d.set){
@@ -1742,7 +1793,7 @@ document.addEventListener('change',function(ev){
     else if(d.set==='goal')S.settings.goal=Math.max(1,Math.min(7,parseInt(t.value,10)||3));
     else if(d.set==='bar')S.settings.bar[U()]=Math.max(0,parseFloat(t.value.replace(',','.'))||0);
     else if(d.set==='warm')S.settings.warm=t.value;
-    save();render();
+    save();softRender();
   }
   if(t.id==='scanfile'&&t.files&&t.files[0]){scanPhoto(t.files[0]);return;}
   if(t.id==='pphoto'&&t.files&&t.files[0]){var fl=t.files[0],im=new Image(),u=URL.createObjectURL(fl);
@@ -1754,7 +1805,7 @@ document.addEventListener('change',function(ev){
     else if(d.pro==='age'){var a=parseInt(t.value,10);P.age=isFinite(a)&&a>=10&&a<=110?a:'';}
     else if(d.pro==='name')P.name=t.value.trim().slice(0,30);
     else if(d.pro==='note')P.note=t.value.trim().slice(0,200);
-    save();render();
+    save();softRender();
   }
   if(t.id==='bkf'&&t.files&&t.files[0]){var r=new FileReader();r.onload=function(){$('#bkt').value=String(r.result);};r.readAsText(t.files[0]);}
 });
