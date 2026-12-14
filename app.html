@@ -6,6 +6,7 @@
 :root{--bg:#0e0f11;--s1:#17181b;--s2:#222428;--s3:#2f3237;--line:#26282c;--fg:#f2f2f0;--mut:#a8abb0;--acc:#e8e8ea;--acc-fg:#111214;--acc-bg:#2f3134;--fill:#e8e8ea;--ctl:#8a8e94;--ok:#30d158;--ok-fg:#000;--bad:#ff7a6e;--bad-fg:#1a0300;--note-bg:#3a2d08;--note-fg:#e6a817;--done:#0b2a14;--grad:linear-gradient(180deg,#f1f1f3,#dcdde0);--pink:#c4c7cc;--plate1:#33c4ff;--plate2:#35c759;--plate3:#ff9f0a;--plate4:#ff453a;--plate5:#bf5af2;--font-h:inherit;--tt:none;color-scheme:dark}
 :root[data-theme="light"]{--bg:#f4f5f7;--s1:#fff;--s2:#eef0f3;--s3:#dfe3e8;--line:#e6e9ee;--fg:#15171a;--mut:#5a616b;--acc:#2457d6;--acc-fg:#fff;--acc-bg:#e8eefc;--fill:#2f62e0;--ctl:#7e8590;--ok:#1a7f37;--ok-fg:#fff;--bad:#c62828;--bad-fg:#fff;--note-bg:#fff6dc;--note-fg:#7a5a00;--done:#e3f4e8;--grad:linear-gradient(180deg,#3a6be6,#2457d6);--pink:#2f62e0;color-scheme:light}
 :root[data-theme="clear"]{--bg:#0f172a;--s1:#1a2438;--s2:#243049;--s3:#334155;--line:#2b3850;--fg:#f1f5f9;--mut:#aab7cb;--acc:#38bdf8;--acc-fg:#0b1220;--acc-bg:#0c2a40;--fill:#38bdf8;--ctl:#8190a8;--ok:#4ade80;--ok-fg:#04210f;--bad:#f87171;--bad-fg:#2a0606;--note-bg:#3b2f0a;--note-fg:#fbbf24;--done:#0f3326;--grad:linear-gradient(180deg,#4cc6fb,#2aaff0);--pink:#38bdf8;--font-h:inherit;--tt:none}
+:root[data-theme="neon"]{--bg:#151618;--s1:#1e2023;--s2:#2a2d31;--s3:#383c41;--line:#2c2f33;--fg:#f2f4f3;--mut:#aab0b5;--acc:#39ff14;--acc-fg:#07140b;--acc-bg:#14301d;--fill:#39ff14;--ctl:#868c92;--ok:#30d158;--ok-fg:#000;--bad:#ff7a6e;--bad-fg:#1a0300;--note-bg:#3a2d08;--note-fg:#e6a817;--done:#10281a;--grad:linear-gradient(180deg,#4dff2e,#2ee66a);--pink:#39ff14;--font-h:inherit;--tt:none;color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;padding:0}
@@ -580,7 +581,7 @@ function trainBlock(){var st=S.settings;
    '<div class="sub" style="margin:10px 0 0">Changing units only changes the label. Existing numbers are not converted.</div>';}
 function settingsLayer(){
   var st=S.settings,sc=(scanOn()&&st.scanOK)?'<div class="sub" style="margin:10px 4px">Photo scan is allowed. <button class="tbtn" style="padding:0 2px" data-act="scanrevoke">Take permission back</button></div>':'';
-  return '<div class="layer"><div class="bar"><button class="ibtn big44" data-act="pop" aria-label="Close settings">'+ic('x')+'</button><div class="bt">Settings</div><span style="width:40px"></span></div><div class="scroll"><div class="mhead" style="margin-top:4px">Look</div><div class="card">'+themeBlock()+'</div><div class="mhead">Training</div><div class="card">'+trainBlock()+'</div><div class="mhead">Share pictures</div><div class="card">'+shareBlock()+'</div><div class="mhead">Your data and help</div><div class="card">'+dataBody()+'</div>'+sc+'<div class="sub" style="margin:18px 4px 0;text-align:center">Lathe build 2026-12-13 (38)</div></div></div>';
+  return '<div class="layer"><div class="bar"><button class="ibtn big44" data-act="pop" aria-label="Close settings">'+ic('x')+'</button><div class="bt">Settings</div><span style="width:40px"></span></div><div class="scroll"><div class="mhead" style="margin-top:4px">Look</div><div class="card">'+themeBlock()+'</div><div class="mhead">Training</div><div class="card">'+trainBlock()+'</div><div class="mhead">Share pictures</div><div class="card">'+shareBlock()+'</div><div class="mhead">Your data and help</div><div class="card">'+dataBody()+'</div>'+sc+'<div class="sub" style="margin:18px 4px 0;text-align:center">Lathe build 2026-12-14 (40)</div></div></div>';
 }
 A.settings=function(){push({t:'settings'});};
 var ABOUT={bio:"Lathe is made by a personal trainer with a bachelor's degree in exercise science and more than 15 years of coaching. I also have a UX/UI Research and Design certificate from General Assembly.",why:"I tried most of the workout apps out there. Many lock basic features behind a subscription or ask for an account and an email. I built the app I wanted for myself and my clients: simple, free, and private.",email:'lathesupport@gmail.com',policy:'https://danparcell-stack.github.io/lift-log/privacy-policy.html'};
@@ -685,7 +686,7 @@ var R={};
 R.settings=settingsLayer;
 R.about=function(){var a=ABOUT;return '<div class="layer"><div class="bar"><button class="ibtn big44" data-act="pop" aria-label="Close about">'+ic('x')+'</button><div class="bt">About Lathe</div><span style="width:40px"></span></div><div class="scroll" style="padding-top:12px"><div class="card"><div class="mhead" style="margin-top:0">Who made it</div><p style="margin:0 0 12px">'+esc(a.bio)+'</p><div class="mhead">Why</div><p style="margin:0">'+esc(a.why)+'</p></div><div class="card" style="margin-top:12px"><div class="mhead" style="margin-top:0">What Lathe does not do</div><p style="margin:0">No account. No ads. No tracking. Your workouts stay on your phone and nothing is sent anywhere.</p></div><div class="card" style="margin-top:12px"><div class="mhead" style="margin-top:0">What is still missing</div><p style="margin:0">No cloud backup, so use Export backup now and then. No watch app. This is a test copy, so some things will be rough. Tell me what feels off.</p></div><div class="card" style="margin-top:12px"><div class="mhead" style="margin-top:0">Please note</div><p style="margin:0">Lathe gives general training information. It is not medical advice. Check with a doctor before starting a new program if you have a health concern.</p></div><div class="sub" style="margin:14px 2px">Questions or feedback: <a href="mailto:'+a.email+'" style="color:var(--acc);font-weight:600">'+a.email+'</a><br><a href="'+a.policy+'" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">Privacy policy</a></div></div></div>';};
 R.menu=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none">'+(l.title?'<div class="stitle">'+esc(l.title)+'</div>':'')+l.items.map(function(it,i){return '<button class="mi '+(it.danger?'danger':'')+'" data-act="mi" data-i="'+i+'">'+esc(it.label)+'</button>';}).join('')+'<button class="mi" data-act="pop">Cancel</button></div></div>';};
-R.text=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle">'+esc(l.title)+'</div>'+(l.multiline?'<textarea id="tin" class="in" rows="'+(l.rows||5)+'" data-autofocus>'+esc(l.value)+'</textarea>':'<input id="tin" class="in wide" '+(l.numeric?'inputmode="decimal"':'')+' value="'+esc(l.value)+'" data-autofocus>')+'<div class="row" style="margin-top:12px"><button class="btn grow" data-act="pop">Cancel</button><button class="btn acc grow" data-act="tok">'+esc(l.ok||'Save')+'</button></div></div></div>';};
+R.text=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle">'+esc(l.title)+'</div>'+(l.multiline?'<textarea id="tin" class="in" rows="'+(l.rows||5)+'" '+(l.ph?'placeholder="'+esc(l.ph)+'" ':'')+'data-autofocus>'+esc(l.value)+'</textarea>':'<input id="tin" class="in wide" '+(l.numeric?'inputmode="decimal"':'')+' value="'+esc(l.value)+'" data-autofocus>')+'<div class="row" style="margin-top:12px"><button class="btn grow" data-act="pop">Cancel</button><button class="btn acc grow" data-act="tok">'+esc(l.ok||'Save')+'</button></div></div></div>';};
 R.confirm=function(l){return '<div class="layer sheet"><div class="backdrop" data-act="pop"></div><div class="sbody" style="flex:none"><div class="stitle" style="font-weight:600">'+esc(l.msg)+'</div><div class="row" style="margin-top:12px"><button class="btn grow" data-act="pop">Cancel</button><button class="btn grow '+(l.danger?'':'acc')+'" '+(l.danger?'style="background:var(--bad);color:#fff"':'')+' data-act="cok">'+esc(l.ok)+'</button></div></div></div>';};
 R.pick=function(l){return '<div class="layer"><div class="bar"><button class="ibtn" data-act="pop" aria-label="Close">'+ic('x')+'</button><div class="bt">'+(l.multi?'Add Exercises':'Choose Exercise')+'</div><button class="tbtn" data-act="exnew">New</button></div><div style="padding:0 16px"><input id="pq" class="in wide" placeholder="Search" value="'+esc(l.q)+'"><button class="btn ghost wide" style="margin-top:10px" data-act="exnew">+ Create custom exercise</button><div class="chips">'+['All'].concat(MUSCLES).map(function(m){return '<button class="chip '+(l.mus===m?'on':'')+'" data-act="pmus" data-m="'+m+'">'+m+'</button>';}).join('')+'</div></div><div class="scroll" id="plist">'+exList(l.q,l.mus,l.multi?'multi':'single',l.sel)+'</div>'+(l.multi?'<div class="foot"><button class="btn acc wide" data-act="pickdone" '+(l.sel.size?'':'disabled')+'>Add '+(l.sel.size||'')+'</button></div>':'')+'</div>';};
 R.exform=function(l){var e=l.ex;return '<div class="layer"><div class="bar"><button class="ibtn" data-act="pop" aria-label="Close">'+ic('x')+'</button><div class="bt">'+(e.id?'Edit Exercise':'New Exercise')+'</div><button class="tbtn" data-act="xsave">Save</button></div><div class="scroll"><label class="lbl" for="xn">Name</label><input id="xn" class="in wide" value="'+esc(e.name)+'" data-autofocus><label class="lbl" for="xm">Muscle group</label><select id="xm" class="in">'+MUSCLES.map(function(m){return '<option '+(m===e.muscle?'selected':'')+'>'+m+'</option>';}).join('')+'</select><label class="lbl" for="xt">Tracks</label><select id="xt" class="in">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'" '+(k===e.type?'selected':'')+'>'+TYPES[k]+'</option>';}).join('')+'</select></div></div>';};
@@ -698,7 +699,7 @@ R.tplview=function(l){
 };
 R.tpledit=function(l){
   var d=l.draft;
-  return '<div class="layer"><div class="bar"><button class="ibtn" data-act="pop" aria-label="Close">'+ic('x')+'</button><div class="bt">'+(l.isNew?'New Template':'Edit Template')+'</div><button class="btn acc sm" data-act="tplsave">Save</button></div><div class="scroll"><label class="lbl" for="tn">Name</label><input id="tn" class="in wide" data-tf="name" value="'+esc(d.name)+'" placeholder="Template name">'+
+  return '<div class="layer"><div class="bar"><button class="ibtn" data-act="pop" aria-label="Close">'+ic('x')+'</button><div class="bt">'+(l.isNew?'New Template':'Edit Template')+'</div><button class="btn acc sm" data-act="tplsave">Save</button></div><div class="scroll">'+(l.isNew?'<button class="btn ghost wide" data-act="tplpaste">Paste a workout</button><div class="sub" style="margin:6px 2px 0">Copy a workout from anywhere and paste it. Lathe turns each line into an exercise.</div>':'')+'<label class="lbl" for="tn">Name</label><input id="tn" class="in wide" data-tf="name" value="'+esc(d.name)+'" placeholder="Template name">'+
    '<label class="lbl" for="tf">Folder</label><select id="tf" class="in" data-tf="folderId"><option value="">No folder</option>'+S.folders.map(function(f){return '<option value="'+f.id+'" '+(d.folderId===f.id?'selected':'')+'>'+esc(f.name)+'</option>';}).join('')+'</select>'+
    '<div class="mhead">Exercises</div>'+d.exercises.map(function(e,i){return '<div class="card"><div class="row between"><b>'+esc(ex(e.exId).name)+(e.ss?' <span class="sub">· superset</span>':'')+'</b><button class="dots" data-act="tx" data-i="'+i+'" aria-label="Exercise options">'+ic('dots')+'</button></div><div class="row between" style="margin-top:10px"><span class="mut">Sets</span><div class="row"><button class="ibtn" data-act="tsets" data-i="'+i+'" data-d="-1" aria-label="Fewer sets">-</button><b style="min-width:26px;text-align:center">'+e.sets+'</b><button class="ibtn" data-act="tsets" data-i="'+i+'" data-d="1" aria-label="More sets">+</button></div></div><div class="row between" style="margin-top:10px"><span class="mut">Rest (sec)</span><input class="in" style="width:90px" inputmode="numeric" data-tx="rest" data-i="'+i+'" value="'+(e.rest||'')+'" placeholder="'+S.settings.rest+'"></div><input class="in wide" style="margin-top:10px" data-tx="note" data-i="'+i+'" value="'+esc(e.note)+'" placeholder="Note (optional)"></div>';}).join('')+
    '<button class="btn ghost wide" style="margin-top:14px" data-act="tpladd">Add Exercises</button>'+(l.isNew?'':'<button class="btn bad wide" style="margin-top:8px" data-act="tpldel">Delete template</button>')+'</div></div>';
@@ -783,7 +784,7 @@ function renderLayers(){
   $('#layers').innerHTML=ui.stack.map(function(l){return R[l.t](l);}).join('');
   var f=$('#layers [data-autofocus]')||$('#wk [data-autofocus]');if(f){try{f.focus();if(f.select&&f.tagName==='INPUT')f.select();}catch(e){}}
 }
-function normTheme(t){var m={iron:'dark',hazard:'dark',night:'dark',varsity:'clear'};t=m[t]||t;return (t==='dark'||t==='light'||t==='clear')?t:'light';}
+function normTheme(t){var m={iron:'dark',hazard:'dark',night:'dark',varsity:'clear'};t=m[t]||t;return (t==='dark'||t==='light'||t==='clear'||t==='neon')?t:'light';}
 function applyTheme(){S.settings.theme=normTheme(S.settings.theme);document.documentElement.setAttribute('data-theme',S.settings.theme);}
 function growNotes(){document.querySelectorAll('textarea.xnote,textarea[data-f=wnote]').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});}
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.tagName==='TEXTAREA'&&(t.classList.contains('xnote')||t.dataset.f==='wnote')){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';}});
@@ -892,6 +893,77 @@ A.tplsave=function(){var l=top(),d=l.draft;d.name=(d.name||'').trim()||'New Temp
   if(l.isNew)S.templates.push(d);else for(var i=0;i<S.templates.length;i++)if(S.templates[i].id===d.id)S.templates[i]=d;save();ui.stack.pop();toast('Template saved');render();};
 A.tpldel=function(){var l=top();confirmD('Delete this template?','Delete',function(){S.templates=S.templates.filter(function(t){return t.id!==l.draft.id;});ui.stack.pop();save();},true);};
 A.tpladd=function(){var d=top().draft;push({t:'pick',multi:true,sel:new Set(),q:'',mus:'All',cb:function(ids){ids.forEach(function(id){d.exercises.push({exId:id,sets:3,rest:null,note:''});});}});};
+/* ---------- paste a workout: turns copied text into template exercises ---------- */
+var ALIAS={db:'dumbbell',dbs:'dumbbell',bb:'barbell',kb:'kettlebell',rdl:'romanian deadlift',ohp:'overhead press',pullup:'pull up',chinup:'chin up',pushup:'push up',situp:'sit up',sldl:'stiff leg deadlift',bw:'bodyweight'};
+function nTokAll(s){
+  s=String(s).toLowerCase().replace(/[-_\/]/g,' ').replace(/[^a-z0-9 ]/g,' ');var out=[];
+  s.split(/\s+/).forEach(function(w){if(!w)return;if(ALIAS[w])ALIAS[w].split(' ').forEach(function(x){out.push(x);});else out.push(w);});
+  return out.map(function(w){return w.length>2&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w;});
+}
+var EQUIP={barbell:1,dumbbell:1,cable:1,machine:1,kettlebell:1,band:1,smith:1,assisted:1,bodyweight:1};
+function matchEx(name){
+  var t=nTokAll(name);if(!t.length)return null;var tc=t.filter(function(w){return !EQUIP[w];}),want={};t.forEach(function(w){want[w]=1;});
+  var best=null,bs=-1;
+  S.exercises.forEach(function(e){
+    var et=nTokAll(e.name),eset={};et.forEach(function(w){eset[w]=1;});
+    var core=tc.length?tc:t,miss=core.filter(function(w){return !eset[w];}).length;
+    if(miss)return;
+    var extra=et.filter(function(w){return !want[w];}).length,eq=t.filter(function(w){return EQUIP[w]&&eset[w];}).length;
+    var sc=100-extra*6+eq*4+(et.length===t.length&&!extra?20:0);
+    if(sc>bs){bs=sc;best=e;}
+  });
+  return best;
+}
+function guessMuscle(n){
+  n=n.toLowerCase();
+  var R=[['Cardio',/\b(run|jog|treadmill|bike|cycle|rowing machine|elliptical|stair|jump rope|swim)\b/],['Core',/\b(plank|crunch|sit up|ab |abs|core|leg raise|russian twist|carry|dead bug|pallof|wheel)\b/],['Chest',/\b(bench|chest|fly|flye|push up|pec|dip)\b/],['Shoulders',/\b(shoulder|overhead|lateral raise|face pull|delt|arnold|upright|shrug|reverse fly)\b/],['Arms',/\b(curl|tricep|bicep|skull|pushdown|extension|forearm)\b/],['Back',/\b(row|pull up|pullup|chin up|pulldown|lat |deadlift|back ext|hyperext|good morning|pull over|pullover)\b/],['Legs',/\b(squat|lunge|leg|calf|hip thrust|glute|romanian|rdl|hamstring|step up|bridge|pull through|thrust|split squat)\b/]];
+  for(var i=0;i<R.length;i++)if(R[i][1].test(n+' '))return R[i][0];
+  return 'Other';
+}
+function guessType(n){n=n.toLowerCase();if(/\b(plank|hold|carry|wall sit|hang)\b/.test(n))return 't';if(/\b(push up|pull up|pullup|chin up|dip|sit up|crunch|leg raise|burpee|bodyweight|air squat)\b/.test(n))return 'b';return 'w';}
+function titleCase(s){return s.replace(/\s+/g,' ').trim().replace(/\b([a-z])([a-z]*)/g,function(m,a,b){return a.toUpperCase()+b;});}
+function parseWorkout(text){
+  var lines=String(text||'').replace(/\r/g,'').split('\n'),items=[],title='',seenEx=false;
+  lines.forEach(function(raw){
+    var line=raw.replace(/^\s*(?:\d{1,2}\s*[.)]\s+|[-*•–·]\s+|[a-eA-E]\s*[.)]\s+)/,'').replace(/\s+/g,' ').trim();
+    if(!line)return;
+    var low=line.toLowerCase(),sets=0,reps='',rest=0,hit=false,m;
+    var restM=low.match(/(?:rest[: ]*)?(\d+(?:\.\d+)?)\s*(sec(?:onds?)?|s|min(?:ute)?s?)\s*rest|rest[: ]*(\d+(?:\.\d+)?)\s*(sec(?:onds?)?|s|min(?:ute)?s?)\b/);
+    if(restM){var rv=parseFloat(restM[1]||restM[3]),ru=restM[2]||restM[4];rest=/^m/.test(ru)?Math.round(rv*60):Math.round(rv);}
+    var rangeRe='(\\d+(?:\\s*(?:-|–|to)\\s*\\d+)?)';
+    if((m=low.match(new RegExp('(\\d+)\\s*(?:x|×|\\*)\\s*'+rangeRe+'\\s*(sec|s|min|reps?|m|meters?|each|per|/)?')))){sets=+m[1];reps=m[2].replace(/\s*(?:-|–|to)\s*/,'-');hit=true;if(/^(sec|s)$/.test(m[3]||''))reps+=' sec';if(/^(m|meters?)$/.test(m[3]||''))reps+=' m';}
+    else if((m=low.match(new RegExp('(\\d+)\\s*sets?\\s*(?:of|x|×)?\\s*'+rangeRe+'?\\s*(reps?|sec|seconds)?')))){sets=+m[1];reps=(m[2]||'').replace(/\s*(?:-|–|to)\s*/,'-');if(/^sec/.test(m[3]||'')&&reps)reps+=' sec';hit=true;}
+    else if((m=low.match(new RegExp(rangeRe+'\\s*reps?\\b')))){reps=m[1].replace(/\s*(?:-|–|to)\s*/,'-');sets=3;hit=true;}
+    var name=line.replace(/(\d+)\s*(?:x|×|\*)\s*\d+(?:\s*(?:-|–|to)\s*\d+)?\s*(?:sec(?:onds?)?|s|min|reps?|m|meters?)?\b/i,' ').replace(/\d+\s*sets?\b(?:\s*(?:of|x|×)?\s*\d+(?:\s*(?:-|–|to)\s*\d+)?\s*(?:reps?|sec(?:onds?)?)?)?/i,' ').replace(/\d+(?:\s*(?:-|–|to)\s*\d+)?\s*reps?\b/i,' ').replace(/(?:rest[: ]*)?\d+(?:\.\d+)?\s*(?:sec(?:onds?)?|min(?:ute)?s?)\s*rest|rest[: ]*\d+(?:\.\d+)?\s*(?:sec(?:onds?)?|min(?:ute)?s?)\b/i,' ').replace(/@\s*[\d.]+\s*(?:lbs?|kg|%)?|\b\d+\s*(?:lbs?|kg)\b/gi,' ').replace(/\b(?:each|per)\s+(?:leg|arm|side)\b/gi,' ').replace(/[:;|,]+/g,' ').replace(/^[\s\-–—.@x×*]+|[\s\-–—.@x×*]+$/g,'').replace(/\s+/g,' ').trim();
+    var alts=name.split(/\s+or\s+/i);if(alts.length>1){var pick=null;alts.forEach(function(x){if(!pick&&matchEx(x))pick=x;});if(!pick)pick=alts.slice().sort(function(x,y){return y.split(' ').length-x.split(' ').length;})[0];name=pick.trim();}
+    var known=name?matchEx(name):null;
+    var looksEx=hit||(known&&name.split(' ').length<=6);
+    if(!looksEx||!name||name.length<2||/^(warm.?up|cool.?down|rest|notes?|day \d+|week \d+|superset|finisher|circuit)$/i.test(name)||(/^\d+$/.test(name))){
+      if(!seenEx&&!title&&line.length<=40&&/[a-z]/i.test(line)&&!hit)title=titleCase(line.replace(/[:.]+$/,''));
+      return;
+    }
+    seenEx=true;
+    var note=reps?(/^\d/.test(reps)?reps.replace(/ sec$/,' sec')+(/ sec| m$/.test(reps)?'':' reps'):reps):'';
+    items.push({name:name,sets:Math.max(1,Math.min(20,sets||3)),note:note,rest:rest||null,ex:known});
+  });
+  return {title:title,items:items};
+}
+A.tplpaste=function(){
+  var d=top().draft;
+  ask('Paste a workout',"",function(txt){
+    var r=parseWorkout(txt);
+    if(!r.items.length){toast('No exercises found. Try one per line, like: Squat 3x8');return;}
+    var made=0;
+    r.items.forEach(function(it){
+      var e=it.ex;
+      if(!e){e={id:uid(),name:titleCase(it.name),muscle:guessMuscle(it.name),type:guessType(it.name),custom:true};S.exercises.push(e);made++;}
+      d.exercises.push({exId:e.id,sets:it.sets,rest:it.rest,note:it.note});
+    });
+    if(!(d.name||'').trim()&&r.title)d.name=r.title;
+    save();
+    toast('Added '+r.items.length+' exercise'+(r.items.length>1?'s':'')+(made?' ('+made+' new)':'')+'. Check the list.');
+  },{multiline:true,rows:9,ok:'Add',ph:'Paste a workout here, one exercise per line.\nExample:\nSquat 3x8\nBench press 4 x 6-8\nRow - 3 sets of 10 reps'});
+};
 A.tsets=function(d){var e=top().draft.exercises[+d.i];e.sets=Math.max(1,Math.min(20,e.sets+(+d.d)));render();};
 A.tx=function(d){var dr=top().draft,i=+d.i,a=dr.exercises[i],b=dr.exercises[i+1],lk=!!(b&&a.ss&&a.ss===b.ss);menu(ex(a.exId).name,(b?[{label:lk?'Unlink from next exercise':'Superset with next exercise',fn:function(){if(lk){b.ss=null;if(!dr.exercises.some(function(x){return x!==a&&x.ss===a.ss;}))a.ss=null;}else{var id=a.ss||b.ss||uid();a.ss=id;b.ss=id;}}}]:[]).concat([
   {label:'Move up',fn:function(){if(i>0)dr.exercises.splice(i-1,0,dr.exercises.splice(i,1)[0]);}},{label:'Move down',fn:function(){if(i<dr.exercises.length-1)dr.exercises.splice(i+1,0,dr.exercises.splice(i,1)[0]);}},
@@ -1636,7 +1708,7 @@ function secTop(k){return (!hasData(k)&&secMark(k)==='')?'<div style="text-align
 function heightTxt(P){if(!P.heightCm)return '';if(U()==='lb'){var t=Math.round((+P.heightCm)/2.54),ft=Math.floor(t/12);return ft+' ft '+(t-ft*12)+' in';}return Math.round(+P.heightCm)+' cm';}
 function dd(k,title,sub,body,pill){var o=!!ui.acc[k];return '<div class="card dd'+(o?' open':'')+'"><button class="dd-h" data-act="dd" data-k="'+k+'" aria-expanded="'+o+'"><span class="dd-m"><span class="dd-t">'+title+'</span><span class="dd-s">'+esc(sub||'')+'</span></span>'+(pill?'<span class="dd-pill">'+pill+'</span>':'')+'</button>'+(o?'<div class="dd-b">'+body()+'</div>':'')+'</div>';}
 A.dd=function(d){var o=!!ui.acc[d.k];ui.acc={};if(!o)ui.acc[d.k]=true;render();};
-var THEMES=[['clear','Clear','#0f172a','#38bdf8'],['dark','Dark','#0c0c0d','#e8e8ea'],['light','Light','#f4f5f7','#2457d6']];
+var THEMES=[['clear','Clear','#0f172a','#38bdf8'],['dark','Dark','#0c0c0d','#e8e8ea'],['light','Light','#f4f5f7','#2457d6'],['neon','Neon','#151618','#39ff14']];
 function profileCard(){
   var P=S.profile||{},st=S.settings,f=st.focus||'grow',nm=(P.name||'').trim(),lw=lastMeasure('Weight'),first=S.workouts.length?S.workouts[S.workouts.length-1].start:0;
   var h='<div class="card" style="display:flex;align-items:center;gap:14px"><label class="avatar" aria-label="Change profile photo">'+(P.photo?'<img alt="" src="'+P.photo+'">':esc((nm[0]||'L').toUpperCase()))+'<input id="pphoto" type="file" accept="image/*" hidden><span class="cam">+</span></label><div class="grow"><div class="h2" style="margin:0">'+(nm?'Hi, '+esc(nm):'Welcome')+'</div><div class="sub">'+(first?'Training with Lathe since '+dstr(first,{month:'long',year:'numeric'}):(nm?'':'Add a few details to make it yours.'))+'</div><div class="sub" style="margin-top:4px">Tap the circle to '+(P.photo?'change':'add')+' your photo.'+(P.photo?' <button class="tbtn" style="padding:0 2px" data-act="pphotodel">Remove</button>':'')+'</div></div></div>';
